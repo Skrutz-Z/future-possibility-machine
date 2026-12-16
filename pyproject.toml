@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "future-possibility-machine"
+version = "0.1.0"
+description = "Turn one question into probability-weighted scenarios analysed by isolated specialist agents, with grounded recommendations and a follow-up bot per scenario."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shubh (Skrutz-Z)" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+ui = ["streamlit>=1.40"]
+dev = ["pytest>=7", "ruff>=0.4", "fastapi>=0.110", "httpx>=0.27", "python-multipart>=0.0.9"]
+
+[project.scripts]
+fpm = "possibility_machine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501"]  # FastAPI dependency defaults; long strings (formatter handles code)
