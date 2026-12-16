@@ -121,16 +121,11 @@ def show_run(st, run, provider, kwargs):
     if "worst_case" in plan:
         wc = plan["worst_case"]
         cols[1].metric(
-            f"Worst case ({wc['id']})",
-            pct(wc["change"]),
-            f"{fmt(wc['probability'] * 100)}% likely",
-            delta_color="off",
+            f"Worst case: {wc['id']} ({fmt(wc['probability'] * 100)}% likely)", pct(wc["change"])
         )
     if plan.get("most_likely"):
         ml = plan["most_likely"]
-        cols[2].metric(
-            "Most likely", ml["title"], f"{fmt(ml['probability'] * 100)}%", delta_color="off"
-        )
+        cols[2].metric(f"Most likely ({fmt(ml['probability'] * 100)}%)", ml["title"])
     rows = [
         {
             "Scenario": f"{r.scenario.id} {r.scenario.title}",
