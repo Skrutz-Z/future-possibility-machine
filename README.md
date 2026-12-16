@@ -3,6 +3,9 @@
 [![CI](https://github.com/Skrutz-Z/future-possibility-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/Skrutz-Z/future-possibility-machine/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://future-possibility-machine.streamlit.app)
+
+**Live demo: [future-possibility-machine.streamlit.app](https://future-possibility-machine.streamlit.app)**. It runs in offline mode, so no key is needed. Paste your own model API key in the sidebar to use one (it's kept for your session only). If the app has been idle, it may take a few seconds to wake up.
 
 Ask a what-if question and get several possible futures. Each comes with a probability estimated from your own data, an analysis by specialist agents that work **in complete isolation**, recommendations on how to avoid and handle it, and a follow-up chatbot that answers only from that scenario's data.
 
